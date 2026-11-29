@@ -1,7 +1,7 @@
 {
-  "name": "Vales FOLK",
-  "short_name": "Vales FOLK",
-  "description": "Caja de vales de FOLK cantina de campo",
+  "name": "Caja FOLK",
+  "short_name": "Caja FOLK",
+  "description": "Caja de FOLK cantina de campo: vales para eventos y mesas para la cantina",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

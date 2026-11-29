@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Vales FOLK</title>
+<title>Caja FOLK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700&display=swap">
@@ -123,7 +123,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:600}
-td.r,th.r{text-align:right}
+td.r,th.r{text-align:right;white-space:nowrap}
 .tbl{overflow-x:auto}
 .prod-row{display:grid;grid-template-columns:minmax(0,2fr) 110px 120px auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
 .prod-row.hdr{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:600;border-bottom:1px solid var(--line)}
@@ -156,6 +156,34 @@ pre.ticket{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(-
 .prog{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
 
+/* Mesas */
+.mesas-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;max-width:1100px;margin-inline:auto}
+.mesas-top h2{font-size:20px}
+.mesas-top .cfg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.mesas-top .cfg input{width:64px;padding:6px 8px;text-align:center}
+.leyenda{display:flex;gap:12px;font-size:12px;color:var(--ink2);margin-left:auto;flex-wrap:wrap}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px;max-width:1100px;margin:0 auto}
+.mesa{position:relative;min-height:100px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:transform .08s}
+.mesa:active{transform:scale(.97)}
+.mesa .mn{font-family:var(--display);font-size:24px;line-height:1}
+.mesa .ms{font-size:12px;color:var(--ink2);line-height:1.2}
+.mesa .mt{font-family:var(--display);font-size:16px;color:var(--accent);min-height:19px}
+.mesa[data-e="ocupada"]{background:var(--comida-soft);border-color:var(--comida)}
+.mesa[data-e="cuenta"]{background:var(--bebida-soft);border-color:var(--bebida)}
+.mesa .pend{position:absolute;top:8px;right:8px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--warn);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts2 button{padding:11px 8px;font-weight:700;border-radius:12px;background:var(--ink);color:var(--surface);line-height:1.15}
+.acts2 button small{display:block;font-weight:500;font-size:11px;opacity:.8}
+.acts2 button.sec{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.acts2 button:disabled{opacity:.4;cursor:default}
+.linea .env{font-size:11px;font-weight:600;color:var(--ok)}
+.linea .env.no{color:var(--warn)}
+.back{padding:8px 12px 8px 8px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:13px;flex:none}
+.sub-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sub-h .cats{margin:0}
+
 /* Barra móvil */
 .mbar{display:none}
 @media (max-width:860px){
@@ -170,7 +198,9 @@ pre.ticket{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(-
   .mbar button{background:var(--accent);color:var(--accent-ink);padding:12px 18px;font-weight:700;border-radius:10px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
   nav{margin-left:0;width:100%}
-  nav button{flex:1;padding:8px 6px;font-size:13px}
+  nav button{flex:1;padding:8px 4px;font-size:13px}
+  .mgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  .mesa{min-height:92px}
   .prod-row{grid-template-columns:minmax(0,1fr) 90px;grid-auto-flow:dense}
   .prod-row.hdr{display:none}
 }
@@ -181,10 +211,11 @@ pre.ticket{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(-
 <body>
 <header>
   <div class="logo" role="img" aria-label="FOLK cantina de campo"></div>
-  <div class="hdr-meta"><b>Caja de vales</b><span id="hdrDia"></span></div>
+  <div class="hdr-meta"><b id="hdrTit">Caja de vales</b><span id="hdrDia"></span></div>
   <span class="printer-dot" id="pdot" data-on="0"><i></i><span id="pdotTxt">Impresora sin conectar</span></span>
   <nav role="tablist">
-    <button role="tab" data-v="caja" aria-selected="true">Caja</button>
+    <button role="tab" data-v="caja" aria-selected="true">Vales</button>
+    <button role="tab" data-v="mesas">Mesas</button>
     <button role="tab" data-v="cierre">Cierre</button>
     <button role="tab" data-v="productos">Productos</button>
     <button role="tab" data-v="impresora">Impresora</button>
@@ -220,19 +251,57 @@ pre.ticket{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(-
   <div class="mbar" id="mbar"><div><span id="mbarSub">0 vales</span><b class="num" id="mbarTot">$ 0</b></div><button id="mbarBtn">Ver pedido</button></div>
 </section>
 
+<!-- MESAS -->
+<section class="view" id="v-mesas" hidden>
+  <div id="mesasGrid">
+    <div class="mesas-top"><h2>Mesas</h2><span id="mesasRes" style="font-size:13px;color:var(--ink2)"></span>
+      <label class="cfg">Cantidad <input type="number" id="mesasN" min="1" max="80" inputmode="numeric" aria-label="Cantidad de mesas"></label>
+      <div class="leyenda"><span><i style="background:var(--surface)"></i>Libre</span><span><i style="background:var(--comida-soft);border-color:var(--comida)"></i>Ocupada</span><span><i style="background:var(--bebida-soft);border-color:var(--bebida)"></i>Cuenta pedida</span></div>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+  <div class="grid-wrap" id="mGridWrap" hidden>
+    <div class="sub-h"><button class="back" id="btnVolverMesas">‹ Mesas</button>
+      <div class="cats" id="cats2">
+        <button aria-pressed="true" data-cat="">Todo</button>
+        <button aria-pressed="false" data-cat="comida">Comida</button>
+        <button aria-pressed="false" data-cat="bebida">Bebida</button>
+      </div></div>
+    <div class="grid" id="grid2"></div>
+  </div>
+  <aside class="pedido" id="pedido2" hidden>
+    <div class="pedido-h"><h2>Mesa <span class="num" id="mNro"></span></h2><span id="mInfo"></span>
+      <button class="ghost" id="btnCerrarPed2" style="display:none">Cerrar</button></div>
+    <div class="lineas" id="lineas2"></div>
+    <div class="pedido-f">
+      <div class="tot"><span>Total de la mesa</span><b class="num" id="mTotal">$ 0</b></div>
+      <div class="acts2"><button id="btnComanda">Enviar comanda<small id="comandaSub">nada pendiente</small></button><button class="sec" id="btnCuenta">Imprimir cuenta<small>sin cerrar la mesa</small></button></div>
+      <div class="pagos" id="pagos2">
+        <button aria-pressed="true" data-p="Efectivo">Efectivo</button>
+        <button aria-pressed="false" data-p="Transferencia">Transf./QR</button>
+        <button aria-pressed="false" data-p="Tarjeta">Tarjeta</button>
+      </div>
+      <button class="cobrar" id="btnCobrarMesa" disabled>Cobrar y liberar<small id="cobrarSub2">imprime el ticket</small></button>
+      <div class="row"><button class="ghost danger" id="btnLiberar">Liberar sin cobrar</button></div>
+    </div>
+  </aside>
+  <div class="mbar" id="mbar2" hidden><div><span id="mbarSub2"></span><b class="num" id="mbarTot2">$ 0</b></div><button id="mbarBtn2">Ver mesa</button></div>
+</section>
+
 <!-- CIERRE -->
 <section class="view" id="v-cierre" hidden>
   <div class="panel">
     <h2>Cierre de caja · <span id="cieDia"></span></h2>
-    <p>Todo lo cobrado hoy, sumado automáticamente de cada pedido. Podés imprimirlo en la térmica como comprobante de cierre.</p>
+    <p>Todo lo cobrado hoy, vales y mesas sumados automáticamente. Podés imprimirlo en la térmica como comprobante de cierre.</p>
     <div class="kpis">
       <div class="kpi"><span>Recaudado</span><b class="num" id="kTotal">$ 0</b></div>
       <div class="kpi"><span>Pedidos</span><b class="num" id="kPed">0</b></div>
       <div class="kpi"><span>Vales emitidos</span><b class="num" id="kVales">0</b></div>
+      <div class="kpi"><span>Mesas · cubiertos</span><b class="num" id="kMesas">0</b></div>
       <div class="kpi"><span>Ticket promedio</span><b class="num" id="kProm">$ 0</b></div>
     </div>
     <h3 style="font-size:15px;margin:8px 0 4px">Por producto</h3>
-    <div class="tbl"><table><thead><tr><th>Producto</th><th class="r">Vales</th><th class="r">Importe</th></tr></thead><tbody id="tProd"></tbody></table></div>
+    <div class="tbl"><table><thead><tr><th>Producto</th><th class="r">Cant.</th><th class="r">Importe</th></tr></thead><tbody id="tProd"></tbody></table></div>
     <h3 style="font-size:15px;margin:16px 0 4px">Por forma de pago</h3>
     <div class="tbl"><table><thead><tr><th>Forma</th><th class="r">Pedidos</th><th class="r">Importe</th></tr></thead><tbody id="tPago"></tbody></table></div>
     <div class="row" style="margin-top:14px">
@@ -255,7 +324,7 @@ pre.ticket{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(-
 <section class="view" id="v-productos" hidden>
   <div class="panel">
     <h2>Productos</h2>
-    <p>Cada producto es un botón en la caja. El precio se usa para sumar y se imprime en el vale. Lo que apagás deja de aparecer sin borrar la historia.</p>
+    <p>La misma carta sirve para los vales de los eventos y para las mesas de la cantina. El precio se usa para sumar y se imprime en el vale o en el ticket. Lo que apagás deja de aparecer sin borrar la historia.</p>
     <div class="prod-row hdr"><div>Nombre</div><div>Rubro</div><div>Precio</div><div>Activo</div><div></div></div>
     <div id="prodList"></div>
     <div class="row" style="margin-top:12px"><button class="primary" id="btnAddProd">+ Agregar producto</button></div>
@@ -266,7 +335,7 @@ pre.ticket{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(-
 <section class="view" id="v-impresora" hidden>
   <div class="panel">
     <h2>Impresora térmica</h2>
-    <p>Gadnic portátil, papel de 58 mm. Elegí cómo se conecta la tablet y hacé una impresión de prueba.</p>
+    <p>Gadnic portátil, papel de 58 mm. Por acá salen los vales, las comandas a cocina y los tickets de las mesas. Elegí cómo se conecta la tablet y hacé una impresión de prueba.</p>
     <div class="opts">
       <label class="opt"><input type="radio" name="modo" value="ble" id="modoBle"><div><b>Bluetooth directo desde esta página</b><small>Sin apps. Funciona si la impresora acepta Bluetooth BLE. Abrí la página en Chrome en pantalla completa y vinculá la impresora acá, no desde los ajustes de Android.</small>
         <div class="row" style="margin-top:8px"><button class="primary" id="btnBle">Buscar y conectar</button><button class="ghost" id="btnBleOff">Desconectar</button></div></div></label>
@@ -320,7 +389,7 @@ let S={
     {id:'b14',nombre:"Trumpeter Malbec",precio:20000,cat:'bebida',activo:true},
     {id:'b15',nombre:"Vaso Gancia",precio:5000,cat:'bebida',activo:true}
   ],
-  dia:hoy(), contador:0, ventas:[], historial:[], modo:null
+  dia:hoy(), contador:0, ventas:[], historial:[], modo:null, mesasN:20, mesas:{}, vista:'caja'
 };
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S=Object.assign(S,o)}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -328,7 +397,7 @@ function nuevoDiaSiCorresponde(){ if(S.dia!==hoy()){ archivarDia(); } }
 function archivarDia(){
   if(S.ventas.length){
     const ok=S.ventas.filter(v=>!v.anulada);const tot=ok.reduce((a,v)=>a+v.total,0), vales=ok.reduce((a,v)=>a+v.vales,0);
-    S.historial.unshift({dia:S.dia,pedidos:ok.length,vales,total:tot,ventas:S.ventas});
+    S.historial.unshift({dia:S.dia,pedidos:ok.length,vales,mesas:ok.filter(v=>v.tipo==='mesa').length,total:tot,ventas:S.ventas});
     S.historial=S.historial.slice(0,30);
   }
   S.ventas=[];S.contador=0;S.dia=hoy();save();
@@ -338,25 +407,29 @@ nuevoDiaSiCorresponde();
 let pedido={}, pago='Efectivo', filtro='', ultimaVenta=null;
 
 /* ---------- Navegación ---------- */
+const TIT={caja:'Caja de vales',mesas:'Cantina · mesas',cierre:'Cierre del día',productos:'Carta',impresora:'Impresora'};
 $$('nav [role=tab]').forEach(b=>b.addEventListener('click',()=>{
   $$('nav [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
   $$('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);
-  if(b.dataset.v==='cierre')renderCierre(); if(b.dataset.v==='productos')renderProds(); if(b.dataset.v==='impresora')renderImp();
+  $('#hdrTit').textContent=TIT[b.dataset.v]||'Caja FOLK';
+  if(b.dataset.v==='caja'||b.dataset.v==='mesas'){S.vista=b.dataset.v;save()}
+  if(b.dataset.v==='mesas')renderMesas(); if(b.dataset.v==='cierre')renderCierre(); if(b.dataset.v==='productos')renderProds(); if(b.dataset.v==='impresora')renderImp();
 }));
 $('#hdrDia').textContent=fmtDia(S.dia);
 
 /* ---------- Caja ---------- */
-function renderGrid(){
-  const g=$('#grid');g.innerHTML='';
-  S.productos.filter(p=>p.activo&&(!filtro||p.cat===filtro)).forEach(p=>{
-    const b=document.createElement('button');b.className='tile';b.dataset.cat=p.cat;
-    b.innerHTML=`<span class="q num">${pedido[p.id]?pedido[p.id]:''}</span><span class="n"></span><span class="p num">${fmt(p.precio)}</span>`;
+function pintarGrid(g,f,qty,onTap){
+  g.innerHTML='';
+  S.productos.filter(p=>p.activo&&(!f||p.cat===f)).forEach(p=>{
+    const b=document.createElement('button');b.className='tile';b.dataset.cat=p.cat;const q=qty(p);
+    b.innerHTML=`<span class="q num">${q?q:''}</span><span class="n"></span><span class="p num">${fmt(p.precio)}</span>`;
     b.querySelector('.n').textContent=p.nombre;
-    b.addEventListener('click',()=>{pedido[p.id]=(pedido[p.id]||0)+1;renderPedido();renderGrid()});
+    b.addEventListener('click',()=>onTap(p));
     g.appendChild(b);
   });
   if(!g.children.length)g.innerHTML='<div class="vacio">No hay productos activos en este rubro. Cargalos en la pestaña Productos.</div>';
 }
+function renderGrid(){pintarGrid($('#grid'),filtro,p=>pedido[p.id]||0,p=>{pedido[p.id]=(pedido[p.id]||0)+1;renderPedido();renderGrid()})}
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.cat;$$('#cats button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()});
 $('#pagos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pago=b.dataset.p;$$('#pagos button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 
@@ -400,7 +473,7 @@ $('#btnReimp').addEventListener('click',()=>{if(ultimaVenta)imprimirVenta(ultima
 $('#btnAnularUlt').addEventListener('click',()=>{if(ultimaVenta)anular(ultimaVenta)});
 function anular(v){
   if(v.anulada){v.anulada=false;save();renderCierre();toast('Pedido #'+String(v.n).padStart(3,'0')+' restaurado');return}
-  modal(`<h3>¿Anular el pedido #${String(v.n).padStart(3,'0')}?</h3><p style="margin:0">${fmt(v.total)} · ${v.items.map(i=>i.cant+'× '+i.nombre).join(', ')}.<br>Deja de sumar en el cierre y queda marcado como anulado. Recuperá los vales impresos si ya los entregaste.</p><div class="acts"><button class="ghost" id="mno">Volver</button><button class="primary" id="msi">Sí, anular</button></div>`);
+  modal(`<h3>¿Anular el pedido #${String(v.n).padStart(3,'0')}?</h3><p style="margin:0">${v.tipo==='mesa'?'Mesa '+v.mesa+' · ':''}${fmt(v.total)} · ${v.items.map(i=>i.cant+'× '+i.nombre).join(', ')}.<br>Deja de sumar en el cierre y queda marcado como anulado.${v.tipo==='mesa'?'':' Recuperá los vales impresos si ya los entregaste.'}</p><div class="acts"><button class="ghost" id="mno">Volver</button><button class="primary" id="msi">Sí, anular</button></div>`);
   $('#mno').addEventListener('click',cerrarModal);$('#msi').addEventListener('click',()=>{v.anulada=true;save();cerrarModal();renderCierre();renderPedido();toast('Pedido #'+String(v.n).padStart(3,'0')+' anulado')});
 }
 
@@ -436,9 +509,34 @@ function valeTexto(v,item,idx,total){
   return ['            FOLK','        cantina de campo',sep,'  '+item.nombre.toUpperCase(),sep,lr('Pedido #'+String(v.n).padStart(3,'0'),'Vale '+idx+'/'+total),
     lr(fmtDia(S.dia)+' '+hora(v.ts),fmt(item.precio)),'','      CANJEAR EN EL BUFFET','       Un vale = una unidad'].join('\n');
 }
+const pad3=n=>String(n).padStart(3,'0');
+function comandaBytes(m,items,ronda){
+  const b=Bytes().init().align(1).size(0x11).bold(true).ln('COMANDA').ln('MESA '+m.n).size(0).bold(false)
+    .ln('Ronda '+ronda+' · '+hora(Date.now())+(m.personas?' · '+m.personas+' pers.':'')).ln(sep).align(0);
+  [['comida','COCINA'],['bebida','BARRA']].forEach(([c,t])=>{const L=items.filter(i=>i.cat===c);if(!L.length)return;
+    b.bold(true).ln(t).bold(false);L.forEach(i=>{b.size(0x11);wrap(i.cant+'x '+i.nombre.toUpperCase(),16).forEach(l=>b.ln(l));b.size(0)});b.ln(sep)});
+  return b.feed(3).cut().bytes();
+}
+function comandaTexto(m,items,ronda){
+  const out=['          COMANDA','           MESA '+m.n,'   Ronda '+ronda+' · '+hora(Date.now())+(m.personas?' · '+m.personas+' pers.':''),sep];
+  [['comida','COCINA'],['bebida','BARRA']].forEach(([c,t])=>{const L=items.filter(i=>i.cat===c);if(!L.length)return;out.push(t);L.forEach(i=>out.push('  '+i.cant+'x '+i.nombre.toUpperCase()));out.push(sep)});
+  return out.join('\n');
+}
+function cuentaBytes(v,cobrada){
+  const b=Bytes().init().align(1).size(0x11).bold(true).ln('FOLK').size(0).bold(false).ln('cantina de campo').ln(sep)
+    .size(0x11).ln('MESA '+v.mesa).size(0).ln((cobrada?'Ticket #'+pad3(v.n)+' · ':'')+fmtDia(S.dia)+' '+hora(v.ts)).ln(sep).align(0);
+  v.items.forEach(i=>b.ln(lr(i.cant+'x '+i.nombre.slice(0,20),fmt(i.cant*i.precio).replace('$ ','$'))));
+  b.ln(sep).size(0x01).bold(true).ln(lr('TOTAL',fmt(v.total).replace('$ ','$'))).size(0).bold(false);
+  b.ln(cobrada?'Pago: '+v.pago:'Cuenta pendiente de cobro');
+  return b.ln('').align(1).ln('Gracias por venir!').ln('Paraje San Eugenio, Santa Fe').feed(3).cut().bytes();
+}
+function cuentaTexto(v,cobrada){
+  return ['            FOLK','        cantina de campo',sep,'           MESA '+v.mesa,(cobrada?'Ticket #'+pad3(v.n)+' · ':'')+fmtDia(S.dia)+' '+hora(v.ts),sep,
+    ...v.items.map(i=>lr(i.cant+'x '+i.nombre.slice(0,20),fmt(i.cant*i.precio))),sep,lr('TOTAL',fmt(v.total)),cobrada?'Pago: '+v.pago:'Cuenta pendiente de cobro','','       Gracias por venir!'].join('\n');
+}
 function cierreBytes(){
   const R=resumen();const b=Bytes().init().align(1).size(0x11).bold(true).ln('FOLK').size(0).bold(false).ln('CIERRE DE CAJA').ln(fmtDia(S.dia)+' '+hora(Date.now())).ln(sep).align(0);
-  b.ln(lr('Pedidos',String(R.pedidos))).ln(lr('Vales emitidos',String(R.vales))).bold(true).ln(lr('RECAUDADO',fmt(R.total))).bold(false).ln(sep).ln('POR PRODUCTO');
+  b.ln(lr('Pedidos',String(R.pedidos))).ln(lr('Vales emitidos',String(R.vales))).ln(lr('Mesas / cubiertos',R.mesas+' / '+R.cubiertos)).bold(true).ln(lr('RECAUDADO',fmt(R.total))).bold(false).ln(sep).ln('POR PRODUCTO');
   R.prod.forEach(p=>b.ln(lr(p.nombre.slice(0,18)+' x'+p.cant,fmt(p.importe))));
   b.ln(sep).ln('POR FORMA DE PAGO');R.pago.forEach(p=>b.ln(lr(p.nombre+' ('+p.cant+')',fmt(p.importe))));
   return b.ln(sep).feed(3).cut().bytes();
@@ -479,10 +577,11 @@ async function enviar(bytes,textoFallback){
   if(S.modo==='rawbt'){rawbtEnviar(bytes);await new Promise(r=>setTimeout(r,900));return}
   mostrarEnPantalla(textoFallback);
 }
-function mostrarEnPantalla(t){const pre=$('#preview');pre.textContent=t;toast('Modo prueba: el vale se muestra en la pestaña Impresora')}
+function mostrarEnPantalla(t){const pre=$('#preview');pre.textContent=t;toast('Modo prueba: el ticket se muestra en la pestaña Impresora')}
 
 async function imprimirVenta(v){
   if(!S.modo){modalModo();return}
+  if(v.tipo==='mesa'){try{await enviar(cuentaBytes(v,true),cuentaTexto(v,true));toast('Ticket de la mesa '+v.mesa+' impreso')}catch(e){if(!e.silencioso)toast('No se pudo imprimir: '+e.message)}return}
   const total=v.vales;let i=0;
   const box=modal(`<h3>Imprimiendo ${total} ${total===1?'vale':'vales'}</h3><p id="mtxt" style="margin:0;color:var(--ink2)">Pedido #${String(v.n).padStart(3,'0')}</p><div class="prog"><i id="mbarp"></i></div><div class="acts"><button class="ghost" id="mcancel">Cancelar</button></div>`);
   let cancel=false;box.querySelector('#mcancel').addEventListener('click',()=>{cancel=true;cerrarModal()});
@@ -521,14 +620,14 @@ $('#btnPrueba').addEventListener('click',async()=>{
 
 /* ---------- Cierre ---------- */
 function resumen(){
-  const prod={},pagoM={};let total=0,vales=0;
-  S.ventas.filter(v=>!v.anulada).forEach(v=>{total+=v.total;vales+=v.vales;pagoM[v.pago]=pagoM[v.pago]||{nombre:v.pago,cant:0,importe:0};pagoM[v.pago].cant++;pagoM[v.pago].importe+=v.total;
+  const prod={},pagoM={};let total=0,vales=0,mesas=0,cubiertos=0;
+  S.ventas.filter(v=>!v.anulada).forEach(v=>{total+=v.total;vales+=v.vales;if(v.tipo==='mesa'){mesas++;cubiertos+=v.personas||0}pagoM[v.pago]=pagoM[v.pago]||{nombre:v.pago,cant:0,importe:0};pagoM[v.pago].cant++;pagoM[v.pago].importe+=v.total;
     v.items.forEach(it=>{prod[it.nombre]=prod[it.nombre]||{nombre:it.nombre,cant:0,importe:0};prod[it.nombre].cant+=it.cant;prod[it.nombre].importe+=it.cant*it.precio})});
-  return {total,vales,pedidos:S.ventas.filter(v=>!v.anulada).length,anulados:S.ventas.filter(v=>v.anulada).length,prod:Object.values(prod).sort((a,b)=>b.importe-a.importe),pago:Object.values(pagoM)};
+  return {total,vales,mesas,cubiertos,pedidos:S.ventas.filter(v=>!v.anulada).length,anulados:S.ventas.filter(v=>v.anulada).length,prod:Object.values(prod).sort((a,b)=>b.importe-a.importe),pago:Object.values(pagoM)};
 }
 function renderCierre(){
   nuevoDiaSiCorresponde();const R=resumen();
-  $('#cieDia').textContent=fmtDia(S.dia);$('#kTotal').textContent=fmt(R.total);$('#kPed').textContent=R.pedidos;$('#kVales').textContent=R.vales;$('#kProm').textContent=fmt(R.pedidos?R.total/R.pedidos:0);$('#kPed').textContent=R.pedidos+(R.anulados?' ('+R.anulados+' anul.)':'');
+  $('#cieDia').textContent=fmtDia(S.dia);$('#kTotal').textContent=fmt(R.total);$('#kPed').textContent=R.pedidos;$('#kVales').textContent=R.vales;$('#kProm').textContent=fmt(R.pedidos?R.total/R.pedidos:0);$('#kPed').textContent=R.pedidos+(R.anulados?' ('+R.anulados+' anul.)':'');$('#kMesas').textContent=R.mesas+' · '+R.cubiertos;
   $('#tProd').innerHTML=R.prod.map(p=>`<tr><td></td><td class="r num">${p.cant}</td><td class="r num">${fmt(p.importe)}</td></tr>`).join('')||'<tr><td colspan="3" style="color:var(--ink2)">Todavía no hay ventas hoy.</td></tr>';
   [...$('#tProd').querySelectorAll('tr')].forEach((tr,i)=>{if(R.prod[i])tr.firstElementChild.textContent=R.prod[i].nombre});
   $('#tPago').innerHTML=R.pago.map(p=>`<tr><td>${p.nombre}</td><td class="r num">${p.cant}</td><td class="r num">${fmt(p.importe)}</td></tr>`).join('')||'<tr><td colspan="3" style="color:var(--ink2)">—</td></tr>';
@@ -536,7 +635,7 @@ function renderCierre(){
   [...S.ventas].reverse().forEach(v=>{const tr=document.createElement('tr');
     tr.className=v.anulada?'anulada':'';
     tr.innerHTML=`<td class="num">#${String(v.n).padStart(3,'0')}</td><td class="num">${hora(v.ts)}</td><td class="det"></td><td>${v.anulada?'<b>ANULADO</b>':v.pago}</td><td class="r num">${fmt(v.total)}</td><td class="r"><span class="row" style="justify-content:flex-end;flex-wrap:nowrap"><button class="ghost">Reimprimir</button><button class="ghost danger">${v.anulada?'Restaurar':'Anular'}</button></span></td>`;
-    tr.querySelector('.det').textContent=v.items.map(i=>i.cant+'× '+i.nombre).join(', ');
+    tr.querySelector('.det').textContent=(v.tipo==='mesa'?'Mesa '+v.mesa+(v.personas?' ('+v.personas+' pers.)':'')+' · ':'')+v.items.map(i=>i.cant+'× '+i.nombre).join(', ');
     const [bR,bA]=tr.querySelectorAll('button');bR.addEventListener('click',()=>imprimirVenta(v));bA.addEventListener('click',()=>anular(v));tv.appendChild(tr)});
   if(!S.ventas.length)tv.innerHTML='<tr><td colspan="6" style="color:var(--ink2)">Los pedidos cobrados aparecen acá.</td></tr>';
   $('#histPanel').hidden=!S.historial.length;
@@ -567,12 +666,106 @@ function detalleDia(h){
   m.querySelector('#dOk').addEventListener('click',cerrarModal);
   m.querySelector('#dCopiar').addEventListener('click',()=>{navigator.clipboard.writeText(detalleTexto(h)).then(()=>toast('Detalle copiado'),()=>toast('No se pudo copiar: sacale una captura'))});
 }
-function resumenTexto(){const R=resumen();return ['FOLK · Cierre de caja '+fmtDia(S.dia),'Pedidos: '+R.pedidos+' · Vales: '+R.vales,'RECAUDADO: '+fmt(R.total),'',...R.prod.map(p=>p.nombre+' x'+p.cant+' = '+fmt(p.importe)),'',...R.pago.map(p=>p.nombre+' ('+p.cant+'): '+fmt(p.importe))].join('\n')}
+function resumenTexto(){const R=resumen();return ['FOLK · Cierre de caja '+fmtDia(S.dia),'Pedidos: '+R.pedidos+' · Vales: '+R.vales+' · Mesas: '+R.mesas+' ('+R.cubiertos+' cubiertos)','RECAUDADO: '+fmt(R.total),'',...R.prod.map(p=>p.nombre+' x'+p.cant+' = '+fmt(p.importe)),'',...R.pago.map(p=>p.nombre+' ('+p.cant+'): '+fmt(p.importe))].join('\n')}
 $('#btnImpCierre').addEventListener('click',async()=>{if(!S.modo){modalModo();return}try{await enviar(cierreBytes(),resumenTexto());toast('Cierre enviado a la impresora')}catch(e){toast('No se pudo imprimir: '+e.message)}});
 $('#btnCopiar').addEventListener('click',()=>{navigator.clipboard.writeText(resumenTexto()).then(()=>toast('Resumen copiado'),()=>{modal(`<h3>Resumen</h3><pre class="ticket">${resumenTexto()}</pre><div class="acts"><button class="primary" id="mok">Cerrar</button></div>`).querySelector('#mok').addEventListener('click',cerrarModal)})});
 $('#btnCerrarDia').addEventListener('click',()=>{
+  const abiertas=Object.keys(S.mesas).length;
+  if(abiertas){modal(`<h3>Hay ${abiertas} ${abiertas===1?'mesa abierta':'mesas abiertas'}</h3><p style="margin:0">Cobralas o liberalas desde la pestaña Mesas antes de cerrar el día.</p><div class="acts"><button class="primary" id="mok">Entendido</button></div>`).querySelector('#mok').addEventListener('click',cerrarModal);return}
   modal(`<h3>¿Cerrar el día?</h3><p style="margin:0">Se guarda el resumen de hoy en "Días anteriores", el contador de pedidos vuelve a #001 y la caja arranca en cero. Imprimí o copiá el cierre antes.</p><div class="acts"><button class="ghost" id="mno">Volver</button><button class="primary" id="msi">Sí, cerrar el día</button></div>`);
   $('#mno').addEventListener('click',cerrarModal);$('#msi').addEventListener('click',()=>{archivarDia();ultimaVenta=null;cerrarModal();renderCierre();renderPedido();$('#hdrDia').textContent=fmtDia(S.dia);toast('Día cerrado')});
+});
+
+/* ---------- Mesas (cantina) ---------- */
+let mesaSel=null, filtro2='', pago2='Efectivo';
+const mesa=n=>S.mesas[n]||null;
+const mTotal=m=>m.items.reduce((a,i)=>a+i.precio*i.cant,0);
+const mPend=m=>m.items.reduce((a,i)=>a+Math.max(0,i.cant-(i.enviado||0)),0);
+function renderMesas(){
+  const g=$('#mgrid');g.innerHTML='';let ocup=0,tot=0;
+  for(let n=1;n<=S.mesasN;n++){const m=mesa(n);const b=document.createElement('button');b.className='mesa';b.dataset.e=m?(m.cuenta?'cuenta':'ocupada'):'libre';
+    if(m){ocup++;tot+=mTotal(m)}
+    const pend=m?mPend(m):0;
+    b.innerHTML=`<span class="mn num">${n}</span><span class="ms">${m?(m.personas?m.personas+' pers. · ':'')+'desde '+hora(m.abierta):'Libre'}</span><span class="mt num">${m?fmt(mTotal(m)):''}</span>${pend?`<span class="pend num" title="Sin enviar a cocina">${pend}</span>`:''}`;
+    b.setAttribute('aria-label','Mesa '+n+(m?' ocupada':' libre'));
+    b.addEventListener('click',()=>m?abrirMesa(n):nuevaMesa(n));g.appendChild(b)}
+  $('#mesasN').value=S.mesasN;
+  $('#mesasRes').textContent=ocup?ocup+(ocup===1?' ocupada · ':' ocupadas · ')+fmt(tot)+' en curso':'Todas libres';
+}
+$('#mesasN').addEventListener('change',()=>{const n=Math.min(80,Math.max(1,Number($('#mesasN').value)||1));const max=Math.max(0,...Object.keys(S.mesas).map(Number));S.mesasN=Math.max(n,max);save();renderMesas();if(S.mesasN!==n)toast('Hay mesas ocupadas con número más alto')});
+function nuevaMesa(n){
+  let per=2;
+  const box=modal(`<h3>Abrir mesa ${n}</h3><p style="margin:0">¿Cuántas personas?</p><div class="row" style="justify-content:center"><div class="stepper"><button id="pm" aria-label="Menos">−</button><b class="num" id="pv" style="min-width:40px">2</b><button id="pp" aria-label="Más">+</button></div></div><div class="acts"><button class="ghost" id="mno">Volver</button><button class="primary" id="msi">Abrir mesa</button></div>`);
+  box.querySelector('#pm').addEventListener('click',()=>{per=Math.max(0,per-1);box.querySelector('#pv').textContent=per||'—'});
+  box.querySelector('#pp').addEventListener('click',()=>{per=Math.min(40,per+1);box.querySelector('#pv').textContent=per});
+  box.querySelector('#mno').addEventListener('click',cerrarModal);
+  box.querySelector('#msi').addEventListener('click',()=>{nuevoDiaSiCorresponde();S.mesas[n]={n,abierta:Date.now(),personas:per,items:[],ronda:0,cuenta:false};save();cerrarModal();abrirMesa(n)});
+}
+function abrirMesa(n){mesaSel=n;$('#v-mesas').classList.add('caja');$('#mesasGrid').hidden=true;$('#mGridWrap').hidden=false;$('#pedido2').hidden=false;$('#mbar2').hidden=false;renderGrid2();renderMesa()}
+function volverMesas(){mesaSel=null;$('#v-mesas').classList.remove('caja');$('#mesasGrid').hidden=false;$('#mGridWrap').hidden=true;$('#pedido2').hidden=true;$('#mbar2').hidden=true;$('#pedido2').classList.remove('open');$('#btnCerrarPed2').style.display='none';renderMesas()}
+$('#btnVolverMesas').addEventListener('click',volverMesas);
+function renderGrid2(){const m=mesa(mesaSel);pintarGrid($('#grid2'),filtro2,p=>m?m.items.filter(i=>i.id===p.id).reduce((a,i)=>a+i.cant,0):0,agregarAMesa)}
+$('#cats2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro2=b.dataset.cat;$$('#cats2 button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid2()});
+$('#pagos2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pago2=b.dataset.p;$$('#pagos2 button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function agregarAMesa(p){const m=mesa(mesaSel);if(!m)return;let it=m.items.find(i=>i.id===p.id&&i.precio===p.precio);
+  if(it)it.cant++;else m.items.push({id:p.id,nombre:p.nombre,precio:p.precio,cat:p.cat,cant:1,enviado:0});
+  m.cuenta=false;save();renderGrid2();renderMesa()}
+function renderMesa(){
+  const m=mesa(mesaSel);if(!m)return;
+  $('#mNro').textContent=m.n;$('#mInfo').textContent=(m.personas?m.personas+' pers. · ':'')+'abierta '+hora(m.abierta);
+  const box=$('#lineas2');box.innerHTML='';
+  if(!m.items.length)box.innerHTML='<div class="vacio">Tocá los productos para cargar la mesa. Después "Enviar comanda" imprime lo nuevo para la cocina.</div>';
+  m.items.forEach(l=>{
+    const d=document.createElement('div');d.className='linea';const pend=l.cant-(l.enviado||0);
+    d.innerHTML=`<div><div class="nm"></div><div class="sub num">${l.cant} × ${fmt(l.precio)} = ${fmt(l.cant*l.precio)}</div><div class="env ${pend?'no':''}">${pend?(pend===l.cant?'Sin enviar':pend+' sin enviar'):'Enviado a cocina'}</div></div>
+      <div class="stepper"><button aria-label="Quitar uno">−</button><b class="num">${l.cant}</b><button aria-label="Agregar uno">+</button></div>`;
+    d.querySelector('.nm').textContent=l.nombre;
+    const [mn,pl]=d.querySelectorAll('button');
+    mn.addEventListener('click',()=>{
+      const quitar=()=>{l.cant--;if(l.enviado>l.cant)l.enviado=l.cant;if(l.cant<=0)m.items=m.items.filter(x=>x!==l);save();renderMesa();renderGrid2()};
+      if(l.cant>(l.enviado||0)){quitar();return}
+      modal(`<h3>Ese ítem ya fue a cocina</h3><p style="margin:0">"${l.nombre}" ya está en la comanda enviada. ¿Lo sacás igual de la cuenta?</p><div class="acts"><button class="ghost" id="mno">Volver</button><button class="primary" id="msi">Sí, quitar</button></div>`);
+      $('#mno').addEventListener('click',cerrarModal);$('#msi').addEventListener('click',()=>{cerrarModal();quitar()});
+    });
+    pl.addEventListener('click',()=>{l.cant++;m.cuenta=false;save();renderMesa();renderGrid2()});
+    box.appendChild(d);
+  });
+  const tot=mTotal(m),pend=mPend(m),cant=m.items.reduce((a,i)=>a+i.cant,0);
+  $('#mTotal').textContent=fmt(tot);$('#mbarTot2').textContent=fmt(tot);
+  $('#mbarSub2').textContent='Mesa '+m.n+' · '+cant+(cant===1?' ítem':' ítems')+(pend?' · '+pend+' sin enviar':'');
+  $('#btnComanda').disabled=!pend;$('#comandaSub').textContent=pend?pend+(pend===1?' ítem nuevo':' ítems nuevos'):'nada pendiente';
+  $('#btnCuenta').disabled=!cant;$('#btnCobrarMesa').disabled=!cant;
+  $('#cobrarSub2').textContent=cant?fmt(tot)+' · imprime el ticket':'la mesa está vacía';
+}
+$('#mbarBtn2').addEventListener('click',()=>{$('#pedido2').classList.add('open');$('#btnCerrarPed2').style.display=''});
+$('#btnCerrarPed2').addEventListener('click',()=>{$('#pedido2').classList.remove('open');$('#btnCerrarPed2').style.display='none'});
+$('#btnComanda').addEventListener('click',async()=>{
+  const m=mesa(mesaSel);if(!m)return;
+  const nuevos=m.items.filter(i=>i.cant>(i.enviado||0)).map(i=>({nombre:i.nombre,cant:i.cant-(i.enviado||0),cat:i.cat}));if(!nuevos.length)return;
+  if(!S.modo){modalModo();return}
+  const ronda=(m.ronda||0)+1;
+  try{await enviar(comandaBytes(m,nuevos,ronda),comandaTexto(m,nuevos,ronda));
+    m.ronda=ronda;m.items.forEach(i=>i.enviado=i.cant);save();renderMesa();renderGrid2();toast('Comanda de la mesa '+m.n+' · ronda '+ronda+' impresa')}
+  catch(e){if(!e.silencioso)modal(`<h3>No se pudo imprimir la comanda</h3><p style="margin:0">${e.message||'Revisá la impresora.'} Los ítems siguen marcados como "sin enviar": volvé a tocar "Enviar comanda".</p><div class="acts"><button class="primary" id="mok">Entendido</button></div>`).querySelector('#mok').addEventListener('click',cerrarModal)}
+});
+$('#btnCuenta').addEventListener('click',async()=>{
+  const m=mesa(mesaSel);if(!m||!m.items.length)return;if(!S.modo){modalModo();return}
+  const v={n:S.contador+1,ts:Date.now(),mesa:m.n,items:m.items,total:mTotal(m)};
+  try{await enviar(cuentaBytes(v,false),cuentaTexto(v,false));m.cuenta=true;save();toast('Cuenta de la mesa '+m.n+' impresa')}catch(e){if(!e.silencioso)toast('No se pudo imprimir: '+e.message)}
+});
+$('#btnCobrarMesa').addEventListener('click',async()=>{
+  const m=mesa(mesaSel);if(!m||!m.items.length)return;
+  nuevoDiaSiCorresponde();S.contador++;
+  const v={n:S.contador,ts:Date.now(),tipo:'mesa',mesa:m.n,personas:m.personas,abierta:m.abierta,items:m.items.map(i=>({id:i.id,nombre:i.nombre,precio:i.precio,cat:i.cat,cant:i.cant})),total:mTotal(m),vales:0,pago:pago2};
+  S.ventas.push(v);delete S.mesas[m.n];save();ultimaVenta=v;
+  pago2='Efectivo';$$('#pagos2 button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p==='Efectivo'));
+  volverMesas();renderPedido();$('#hdrDia').textContent=fmtDia(S.dia);
+  await imprimirVenta(v);
+});
+$('#btnLiberar').addEventListener('click',()=>{
+  const m=mesa(mesaSel);if(!m)return;
+  modal(`<h3>¿Liberar la mesa ${m.n} sin cobrar?</h3><p style="margin:0">${m.items.length?'Se pierde lo cargado ('+fmt(mTotal(m))+'). No suma en el cierre.':'La mesa está vacía.'}</p><div class="acts"><button class="ghost" id="mno">Volver</button><button class="primary" id="msi">Sí, liberar</button></div>`);
+  $('#mno').addEventListener('click',cerrarModal);$('#msi').addEventListener('click',()=>{delete S.mesas[m.n];save();cerrarModal();volverMesas();toast('Mesa '+m.n+' liberada')});
 });
 
 /* ---------- Productos ---------- */
@@ -604,6 +797,7 @@ function cerrarModal(){$('#modal').hidden=true}
 /* ---------- Arranque ---------- */
 if(S.modo==='rawbt')setDot(true,'RawBT');else if(S.modo==='ninguna')setDot(false,'Modo prueba');
 renderGrid();renderPedido();renderImp();
+if(S.vista==='mesas')$('nav [data-v=mesas]').click();
 })();
 </script>
 <script>
