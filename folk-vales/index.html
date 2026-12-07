@@ -393,6 +393,18 @@ let S={
 };
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S=Object.assign(S,o)}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* Productos que se agregan una sola vez a la carta de cada dispositivo (no vuelven si después se borran). */
+const SEMILLAS=[
+  {id:'t1',nombre:"Combo Bondiola + Cerveza",precio:18000,cat:'comida',activo:true},
+  {id:'t2',nombre:"Combo Bondiola + Gaseosa",precio:16000,cat:'comida',activo:true},
+  {id:'t3',nombre:"Bondiola sola",precio:13000,cat:'comida',activo:true},
+  {id:'t4',nombre:"Cerveza artesanal",precio:7000,cat:'bebida',activo:true},
+  {id:'t5',nombre:"Gaseosa 750cc",precio:5000,cat:'bebida',activo:true}
+];
+(function(){S.semillas=S.semillas||[];let n=0;
+  SEMILLAS.slice().reverse().forEach(p=>{if(!S.semillas.includes(p.id)){S.semillas.push(p.id);n++;if(!S.productos.some(x=>x.id===p.id))S.productos.unshift(Object.assign({},p))}});
+  if(n)save();
+})();
 function nuevoDiaSiCorresponde(){ if(S.dia!==hoy()){ archivarDia(); } }
 function archivarDia(){
   if(S.ventas.length){
